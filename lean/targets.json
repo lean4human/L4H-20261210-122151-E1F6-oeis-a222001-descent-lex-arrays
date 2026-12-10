@@ -24,6 +24,30 @@
           "value": "这一猜想给出在两种行序约束同时成立时，每个正整数行数对应的精确计数，其中包含有重复行的数组。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 both ordering constraints permit all six permutations and the formula is six. The single empty array at n = 0 is outside the scope and would have cardinality one compared with the value three of the formula.",
+        "correspondence": {
+          "conclusion": "The natural cardinality of the constrained array carrier is 2 plus the product of n+1, n+2 and n+3 divided by six, for all positive n.",
+          "correspondence": "Fin n indexes the given row positions. Monotone compares descent counts forward, and lexLE compares the later row with the earlier row, matching both directions in the entry.",
+          "definitions": "Each row is a permutation of 1, 2 and 3, modeled as Equiv.Perm (Fin 3) relabeled by value plus one. The two adjacent strict drops and the first differing column determine the two comparisons.",
+          "hypotheses": "The row count is a natural number at least one. Along the original indices the descent counts are nondecreasing and the rows are lexicographically nonincreasing. Both orders allow equality.",
+          "reviewer": "site-review-d9iwEH02vy5n7fysOgaMg7y2duEKKEoKoeTC7YsYI_U",
+          "scope": "The target is Barker’s A222001 closed form. The ordinary generating function in the same block encodes the same positive-index sequence. A222005 is a distinct counting family with variable width.",
+          "source_statement": "The heading of OEIS A222001 sets the three-column array conditions. OFFSET is 1,1. Barker’s closed form is in the August 14, 2018 FORMULA block at source.html lines 234–240."
+        },
+        "dependencies": "The target imports Mathlib and defines its own carrier and predicates. The prepared solution applies count_arrays at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 using identical definition bodies.",
+        "domains": "Row numbers lie in Fin n, column positions in Fin 3 and symbols in the increasing image 1, 2, 3 of the Fin 3 values. The target ranges over all n in the naturals with 1 ≤ n.",
+        "evidence": {
+          "audit_sha256": "7a9923e47347897d3227e5077271e80b0409d7e809517f41b2a1c949613ca579",
+          "owner_pull_request": 1,
+          "proposal_sha256": "24854b67b742e6828ceed94b26029fb8293cedfdcf18ff63a85b9c6af03ae5ec"
+        },
+        "nonvacuity": "For every permitted n the constant function with row 123 is an array, has all descent counts zero and satisfies weak lexicographic comparison at every pair of indices.",
+        "preparer": "site-publication-b46cbab8d75c0640328d25267f991adc7a6c0751",
+        "reviewer": "site-review-d9iwEH02vy5n7fysOgaMg7y2duEKKEoKoeTC7YsYI_U",
+        "source_sha256": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827",
+        "target_digest": "7d9dcbe22c224c7db3f3a99fcf1648f1f57d41bc7bbc614a494b2db110b32f8a"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "b46cbab8d75c0640328d25267f991adc7a6c0751",
         "sha256": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d9dcbe22c224c7db3f3a99fcf1648f1f57d41bc7bbc614a494b2db110b32f8a"
     }
   }
