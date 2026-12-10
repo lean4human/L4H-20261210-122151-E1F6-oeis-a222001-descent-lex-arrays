@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122151-E1F6-oeis-a222001-descent-lex-arrays",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 3$ arrays in which each row is a permutation of $1,2,3$. A descent in a row $(r_1,r_2,r_3)$ is a position $j\\in\\{1,2\\}$ with $r_j>r_{j+1}$.\n\nReading the rows from top to bottom, require the number of descents to be nondecreasing and the rows themselves to be nonincreasing in lexicographic order. Rows may repeat.\n\nProve Barker’s conjecture that for every positive integer $n$,\n\n$$a(n)=2+\\frac{(n+1)(n+2)(n+3)}{6}.$$",
+          "title": "Barker’s three-column permutation array conjecture (OEIS A222001)",
+          "value": "The conjecture gives an exact count for every positive row count under two simultaneous order constraints. The count includes arrays with repeated rows."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列条件的 $n\\times 3$ 数组的个数。每行都是 $1,2,3$ 的一个排列。若一行 $(r_1,r_2,r_3)$ 中的位置 $j\\in\\{1,2\\}$ 满足 $r_j>r_{j+1}$，就称该位置为一个下降。\n\n从上到下，各行的下降数单调不减，各行按字典序单调不增。允许重复行。\n\n证明 Barker 的猜想，即对每个正整数 $n$，都有\n\n$$a(n)=2+\\frac{(n+1)(n+2)(n+3)}{6}.$$",
+          "title": "Barker 的三列排列数组计数猜想（OEIS A222001）",
+          "value": "这一猜想给出在两种行序约束同时成立时，每个正整数行数对应的精确计数，其中包含有重复行的数组。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker"
+        ],
+        "locator": "OEIS A222001, FORMULA, the closed-form line “a(n) = 2 + (1 + n)*(2 + n)*(3 + n) / 6.” in Colin Barker’s August 14, 2018 conjectures block. The entry heading specifies the row constraints and OFFSET gives 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the array-counting sequence in 2013. Colin Barker is credited with the closed-form conjecture in 2018. The fixed TrureTuring theorem count_arrays proves that closed form for the full positive-index range on the permutation arrays in the conjecture.",
+        "revision": "b46cbab8d75c0640328d25267f991adc7a6c0751",
+        "sha256": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827"
+      },
+      "state": "preparing",
+      "target_digest": "7d9dcbe22c224c7db3f3a99fcf1648f1f57d41bc7bbc614a494b2db110b32f8a"
+    }
+  }
 }
