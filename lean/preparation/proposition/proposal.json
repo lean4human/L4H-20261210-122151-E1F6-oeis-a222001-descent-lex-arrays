@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The row count $n$ is at least $1$.",
+      "id": "positive-row-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the $n\\times 3$ arrays in which each row is a permutation of $1,2,3$.",
+      "id": "permutation-array-carrier",
+      "lean_fragment": "abbrev A222001Target.Row := Equiv.Perm (Fin 3)\n\n/-- The source symbols 1,2,3, using the strictly increasing relabeling x ↦ x.val + 1. -/\ndef A222001Target.sourceEntry (r : A222001Target.Row) (j : Fin 3) : ℕ := (r j).val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A descent in a row $(r_1,r_2,r_3)$ is a position $j\\in\\{1,2\\}$ with $r_j>r_{j+1}$.",
+      "id": "adjacent-descent",
+      "lean_fragment": "def A222001Target.descents (r : A222001Target.Row) : ℕ :=\n  (if A222001Target.sourceEntry r 1 < A222001Target.sourceEntry r 0 then 1 else 0) +\n    (if A222001Target.sourceEntry r 2 < A222001Target.sourceEntry r 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reading the rows from top to bottom, require the number of descents to be nondecreasing",
+      "id": "descent-count-order",
+      "lean_fragment": "Monotone (fun i => A222001Target.descents (a i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographic order uses $1<2<3$ and compares entries from left to right.",
+      "id": "lexicographic-comparison",
+      "lean_fragment": "def A222001Target.lexLE (r s : A222001Target.Row) : Prop :=\n  A222001Target.sourceEntry r 0 < A222001Target.sourceEntry s 0 ∨ A222001Target.sourceEntry r 0 = A222001Target.sourceEntry s 0 ∧\n    (A222001Target.sourceEntry r 1 < A222001Target.sourceEntry s 1 ∨ A222001Target.sourceEntry r 1 = A222001Target.sourceEntry s 1 ∧\n      A222001Target.sourceEntry r 2 ≤ A222001Target.sourceEntry s 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the rows themselves to be nonincreasing in lexicographic order.",
+      "id": "lexicographic-row-order",
+      "lean_fragment": "∀ i j, i ≤ j → A222001Target.lexLE (a j) (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Reading the rows from top to bottom, require the number of descents to be nondecreasing and the rows themselves to be nonincreasing in lexicographic order. Rows may repeat.",
+      "id": "row-repetition-and-indices",
+      "lean_fragment": "def A222001Target.Arrays (n : ℕ) := {a : Fin n → A222001Target.Row //\n  Monotone (fun i => A222001Target.descents (a i)) ∧ ∀ i j, i ≤ j → A222001Target.lexLE (a j) (a i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Barker’s conjecture that for every positive integer $n$,\n\n$$a(n)=2+\\frac{(n+1)(n+2)(n+3)}{6}.$$",
+      "id": "closed-form-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →\n    Nat.card (A222001Target.Arrays n) = 2 + (n + 1) * (n + 2) * (n + 3) / 6",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b46cbab8d75c0640328d25267f991adc7a6c0751",
+  "reading": {
+    "en": {
+      "contribution": "The target gives an exact cardinality for each positive row count on the actual indexed array carrier, including repeated rows.",
+      "credit": "R. H. Hardin recorded OEIS A222001 on February 3, 2013. Colin Barker proposed the closed form on August 14, 2018. The fixed TrureTuring count_arrays declaration proves the equality throughout its stated range.",
+      "motivation": "This count measures the simultaneous effect of a weak increase in adjacent-descents and a weak decrease in lexicographic order on arrays with three columns.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the $n\\times 3$ arrays in which each row is a permutation of $1,2,3$. A descent in a row $(r_1,r_2,r_3)$ is a position $j\\in\\{1,2\\}$ with $r_j>r_{j+1}$.\n\nReading the rows from top to bottom, require the number of descents to be nondecreasing and the rows themselves to be nonincreasing in lexicographic order. Rows may repeat.\n\nProve Barker’s conjecture that for every positive integer $n$,\n\n$$a(n)=2+\\frac{(n+1)(n+2)(n+3)}{6}.$$",
+      "title": "Barker’s three-column permutation array conjecture (OEIS A222001)"
+    },
+    "zh": {
+      "contribution": "目标对每个正整数行数给出三列数组的精确基数，保留原有行下标，并允许相同排列在不同行重复出现。",
+      "credit": "R. H. Hardin 于 2013 年 2 月 3 日登记 OEIS 数列 A222001。Colin Barker 于 2018 年 8 月 14 日提出闭式猜想。TrureTuring 固定声明 count_arrays 证明了全部正整数行数的等式。",
+      "motivation": "这道题考察两条行序约束同时施加时的精确计数。沿原有行下标，行内相邻下降的个数单调不减，排列行本身按字典序单调不增。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为满足下列条件的 $n\\times 3$ 数组的个数。每行都是 $1,2,3$ 的一个排列。若一行 $(r_1,r_2,r_3)$ 中的位置 $j\\in\\{1,2\\}$ 满足 $r_j>r_{j+1}$，就称该位置为一个下降。\n\n从上到下，各行的下降数单调不减，各行按字典序单调不增。允许重复行。\n\n证明 Barker 的猜想，即对每个正整数 $n$，都有\n\n$$a(n)=2+\\frac{(n+1)(n+2)(n+3)}{6}.$$",
+      "title": "Barker 的三列排列数组计数猜想（OEIS A222001）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122151-E1F6-oeis-a222001-descent-lex-arrays",
+  "review_scope": {
+    "boundary_cases": "At n = 1 both ordering constraints permit all six permutations and the formula is six. The single empty array at n = 0 is outside the scope and would have cardinality one compared with the value three of the formula.",
+    "correspondence": {
+      "conclusion": "The natural cardinality of the constrained array carrier is 2 plus the product of n+1, n+2 and n+3 divided by six, for all positive n.",
+      "correspondence": "Fin n indexes the given row positions. Monotone compares descent counts forward, and lexLE compares the later row with the earlier row, matching both directions in the entry.",
+      "definitions": "Each row is a permutation of 1, 2 and 3, modeled as Equiv.Perm (Fin 3) relabeled by value plus one. The two adjacent strict drops and the first differing column determine the two comparisons.",
+      "hypotheses": "The row count is a natural number at least one. Along the original indices the descent counts are nondecreasing and the rows are lexicographically nonincreasing. Both orders allow equality.",
+      "reviewer": "site-review-d9iwEH02vy5n7fysOgaMg7y2duEKKEoKoeTC7YsYI_U",
+      "scope": "The target is Barker’s A222001 closed form. The ordinary generating function in the same block encodes the same positive-index sequence. A222005 is a distinct counting family with variable width.",
+      "source_statement": "The heading of OEIS A222001 sets the three-column array conditions. OFFSET is 1,1. Barker’s closed form is in the August 14, 2018 FORMULA block at source.html lines 234–240."
+    },
+    "dependencies": "The target imports Mathlib and defines its own carrier and predicates. The prepared solution applies count_arrays at revision 1161e97e2525bf5f234321685d4420c8c52f30a4 using identical definition bodies.",
+    "domains": "Row numbers lie in Fin n, column positions in Fin 3 and symbols in the increasing image 1, 2, 3 of the Fin 3 values. The target ranges over all n in the naturals with 1 ≤ n.",
+    "nonvacuity": "For every permitted n the constant function with row 123 is an array, has all descent counts zero and satisfies weak lexicographic comparison at every pair of indices.",
+    "preparer": "site-publication-b46cbab8d75c0640328d25267f991adc7a6c0751",
+    "reviewer": "site-review-d9iwEH02vy5n7fysOgaMg7y2duEKKEoKoeTC7YsYI_U",
+    "source_sha256": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827",
+    "target_digest": "7d9dcbe22c224c7db3f3a99fcf1648f1f57d41bc7bbc614a494b2db110b32f8a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A222001, FORMULA, the closed-form line “a(n) = 2 + (1 + n)*(2 + n)*(3 + n) / 6.” in Colin Barker’s August 14, 2018 conjectures block. The entry heading specifies the row constraints and OFFSET gives 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the array-counting sequence in 2013. Colin Barker is credited with the closed-form conjecture in 2018. The fixed TrureTuring theorem count_arrays proves that closed form for the full positive-index range on the permutation arrays in the conjecture.",
+    "revision": "b46cbab8d75c0640328d25267f991adc7a6c0751",
+    "sha256": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827"
+  },
+  "source_digest": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827",
+  "sources": {
+    "README.md": {
+      "sha256": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- An actual three-element permutation. Coordinates 0,1,2 label the source columns. -/\nabbrev A222001Target.Row := Equiv.Perm (Fin 3)\n\n/-- The source symbols 1,2,3, using the strictly increasing relabeling x ↦ x.val + 1. -/\ndef A222001Target.sourceEntry (r : A222001Target.Row) (j : Fin 3) : ℕ := (r j).val + 1\n\n/-- The literal number of the two adjacent downsteps. -/\ndef A222001Target.descents (r : A222001Target.Row) : ℕ :=\n  (if A222001Target.sourceEntry r 1 < A222001Target.sourceEntry r 0 then 1 else 0) +\n    (if A222001Target.sourceEntry r 2 < A222001Target.sourceEntry r 1 then 1 else 0)\n\n/-- Non-strict lexicographic comparison of the three actual entries. -/\ndef A222001Target.lexLE (r s : A222001Target.Row) : Prop :=\n  A222001Target.sourceEntry r 0 < A222001Target.sourceEntry s 0 ∨ A222001Target.sourceEntry r 0 = A222001Target.sourceEntry s 0 ∧\n    (A222001Target.sourceEntry r 1 < A222001Target.sourceEntry s 1 ∨ A222001Target.sourceEntry r 1 = A222001Target.sourceEntry s 1 ∧\n      A222001Target.sourceEntry r 2 ≤ A222001Target.sourceEntry s 2)\n\n/-- Rows may repeat. The two order conditions refer to the original row indices. -/\ndef A222001Target.Arrays (n : ℕ) := {a : Fin n → A222001Target.Row //\n  Monotone (fun i => A222001Target.descents (a i)) ∧ ∀ i j, i ≤ j → A222001Target.lexLE (a j) (a i)}\n\n/-- Barker’s cubic count for the arrays in OEIS A222001. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n →\n    Nat.card (A222001Target.Arrays n) = 2 + (n + 1) * (n + 2) * (n + 3) / 6\n",
+    "state": "preparing",
+    "target_digest": "7d9dcbe22c224c7db3f3a99fcf1648f1f57d41bc7bbc614a494b2db110b32f8a"
+  },
+  "target_id": "proposition"
+}

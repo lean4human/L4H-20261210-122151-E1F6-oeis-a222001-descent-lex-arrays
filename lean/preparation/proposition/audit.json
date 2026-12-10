@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the formula is six and both row-order constraints permit all six rows. The empty array lies outside the domain.",
+      "clause": "positive-row-domain",
+      "conclusion": "The cardinality equality consequently applies at every positive length, including the lowest permitted length.",
+      "definitions": "The row indices are elements of Fin n, so n is the number of positions in each counted array.",
+      "dependencies": "The target uses Mathlib natural numbers, finite indices and the ordinary order on the naturals.",
+      "hypotheses": "The manuscript states the inclusive lower bound and the OEIS offset 1,1 starts the sequence at one.",
+      "nonvacuity": "The domain contains 1 and every larger natural number, and an array of repeated increasing rows is available at each length.",
+      "quantifiers": "The outer quantifier takes every natural row count n and then assumes 1 ≤ n, giving exactly the positive integers.",
+      "scope_and_credit": "The positive-index range comes from Hardin’s entry and applies to the closed form attributed to Barker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For one row there are six permutations, and for any positive length the three-column width stays fixed.",
+      "clause": "permutation-array-carrier",
+      "conclusion": "Nat.card of that subtype counts arrays of actual permutation rows, retaining their original positions.",
+      "definitions": "Equiv.Perm (Fin 3) is a bijection of the three column positions to the three symbol indices, and value plus one labels those symbols 1, 2 and 3.",
+      "dependencies": "Mathlib supplies Equiv.Perm, Fin and natural-valued labels. The array and order tests are defined in the target.",
+      "hypotheses": "Every row has exactly one occurrence of each symbol, and the admissible subtype also imposes the two stated order tests.",
+      "nonvacuity": "The row type contains the increasing permutation, whose constant array satisfies both weak orders.",
+      "quantifiers": "For each permitted n, every function from the n original row positions to the permutation row type is eligible for the two order tests.",
+      "scope_and_credit": "The rectangular permutation-array carrier follows the heading of Hardin’s OEIS entry at source.html line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first pair uses columns 1 and 2 and the last uses 2 and 3, with no wraparound pair.",
+      "clause": "adjacent-descent",
+      "conclusion": "The sum is exactly the number of strict adjacent drops, the statistic compared between successive rows in the entry.",
+      "definitions": "The two if clauses compare the next source entry to the current one by strict less-than and add their zero-one indicators.",
+      "dependencies": "The comparison is on the relabeled natural symbols and the only operations are strict comparison and addition of indicators.",
+      "hypotheses": "The test uses consecutive columns of a permutation row, and each indicator depends only on its own adjacent pair.",
+      "nonvacuity": "The row 132 displays an actual descent at the second pair, and 123 has no descent.",
+      "quantifiers": "Each row has exactly two candidate positions, j = 1 and j = 2 in the manuscript and left coordinates 0 and 1 in Lean.",
+      "scope_and_credit": "The manuscript spells out the adjacent meaning of the downsteps underlying Hardin’s heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one row there is no predecessor to test, and comparison at a repeated index is reflexive.",
+      "clause": "descent-count-order",
+      "conclusion": "Each later row has at least as many descents as its predecessor, exactly as in the OEIS heading.",
+      "definitions": "Monotone uses the usual order on Fin n and the usual order on the natural-valued descent count.",
+      "dependencies": "The all-pairs formulation uses the transitivity and reflexivity of natural-number comparison.",
+      "hypotheses": "The source condition tests each row with a predecessor, and transitivity of the count order extends it to all pairs.",
+      "nonvacuity": "Equal descent counts are permitted, and any constant array satisfies the condition at every positive length.",
+      "quantifiers": "Monotone compares every ordered pair of original row indices i ≤ j and gives the later row at least the earlier descent count.",
+      "scope_and_credit": "This condition records Hardin’s first row-order direction, which is shared by the fixed TrureTuring array definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the first two entries agree, the final non-strict comparison includes equality of the third entry.",
+      "clause": "lexicographic-comparison",
+      "conclusion": "The weak comparison orders identical rows reflexively and implements ordinary left-to-right lexicographic order.",
+      "definitions": "A strict comparison decides the first differing entry. Equality in the first two coordinates passes the comparison to the third.",
+      "dependencies": "The predicate uses natural equality and order under the declared sourceEntry map.",
+      "hypotheses": "The increasing symbol relabeling makes the coordinate comparisons agree with the ordinary order 1 < 2 < 3.",
+      "nonvacuity": "The increasing row 123 equals itself in this order, and the first unequal coordinate gives 123 < 132.",
+      "quantifiers": "The predicate takes any pair of three-entry permutation rows and compares their coordinates in the order 0, 1, 2.",
+      "scope_and_credit": "The interpretation of lexicographic comparison supports the ordering named in Hardin’s source heading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single row satisfies the condition by reflexivity, and equal rows may appear at successive indices.",
+      "clause": "lexicographic-row-order",
+      "conclusion": "Reversing the two row arguments to lexLE implements the nonincreasing direction required by the heading.",
+      "definitions": "The row-index comparison uses Fin n, and lexLE is the weak left-to-right order on the three source symbols.",
+      "dependencies": "The logical equivalence of successive and all-pairs order uses lexicographic transitivity and reflexivity.",
+      "hypotheses": "The source reads down from the original top row. All-pairs comparison agrees with successive comparisons by transitivity.",
+      "nonvacuity": "A constant array of 123 satisfies this order for every n and exemplifies the permitted equality case.",
+      "quantifiers": "For every ordered pair of row indices i ≤ j the later row a j is weakly lexicographically below the earlier row a i.",
+      "scope_and_credit": "This clause matches Hardin’s second row-order direction in the entry heading, which is retained in the upstream carrier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one index any row is allowed, and at lengths beyond six the conditions still allow constant row functions.",
+      "clause": "row-repetition-and-indices",
+      "conclusion": "Indexed arrays with repeated rows remain in the count with their original row assignments.",
+      "definitions": "Arrays is a subtype of row functions with the conjunction of the two weak order predicates.",
+      "dependencies": "Fin index functions preserve order and positions, and the subtype adds the admissibility proof without changing the indexed data.",
+      "hypotheses": "The two comparisons allow equality. There is no injectivity hypothesis on the row function.",
+      "nonvacuity": "The first displayed array in the OEIS example has row 132 at all three indices, illustrating valid repetition at n = 3.",
+      "quantifiers": "A counted array supplies one row at every index in Fin n, so its complete indexed row function is the underlying object.",
+      "scope_and_credit": "The manuscript makes repetition explicit, and the OEIS EXAMPLE block gives repeated permutation rows.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the count is six. At n = 0 the empty carrier count is one and the printed formula gives three, so the stated bound matters.",
+      "clause": "closed-form-equality",
+      "conclusion": "Lean gives the same equality as Barker’s FORMULA line, with n + j in place of j + n for each of the three factors.",
+      "definitions": "The left side is Nat.card of the constrained subtype and the right side adds two to the full product divided by six.",
+      "dependencies": "The target imports Mathlib. The proof submission invokes the fixed TrureTuring count_arrays theorem for the identical carrier and bound.",
+      "hypotheses": "The hypothesis 1 ≤ n is explicit. The product of three consecutive naturals contains factors of two and three, making division by six exact.",
+      "nonvacuity": "Admissible arrays exist at every positive length, since repeating the row 123 satisfies both order constraints.",
+      "quantifiers": "The equality is asserted for each natural n satisfying 1 ≤ n, the entire positive-index range.",
+      "scope_and_credit": "Barker’s dated OEIS block is the origin of the closed form. TrureTuring supplies a proof of the entire positive-length equality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "24854b67b742e6828ceed94b26029fb8293cedfdcf18ff63a85b9c6af03ae5ec",
+  "repository": "lean4human/L4H-20261210-122151-E1F6-oeis-a222001-descent-lex-arrays",
+  "reviewer_operation": "site-review-d9iwEH02vy5n7fysOgaMg7y2duEKKEoKoeTC7YsYI_U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen problem section and the OEIS entry agree on the positive domain, indexed permutation rows, strict adjacent descents, both weak order directions, allowance of repeated rows, and the universally quantified cubic cardinality equality. Each obligation is anchored in the manuscript and in the frozen Lean input. The separate attribution in AUTHOR and the dated FORMULA block identifies Hardin as entry author and Barker as proposer. The ordinary generating function and the four-term recurrence with the given initial values describe the same sequence.",
+  "source_digest": "91b3993862c67b0dc33c3ede5404b8d6f378eee881ed06dfc8f9014f0fedb827",
+  "target_id": "proposition"
+}
